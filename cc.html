@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CC Tool — Briefing de Projecto</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F8F7F5;
+  --surface: #FFFFFF;
+  --border: #E8E6E1;
+  --text-primary: #1A1917;
+  --text-secondary: #6B6965;
+  --text-muted: #AEACA8;
+  --red-bg: #FDEBEC;
+  --red-text: #8B2120;
+  --red-border: #F5C6C7;
+  --blue-bg: #E8F3FD;
+  --blue-text: #1A5F8A;
+  --blue-border: #C2DEFA;
+  --green-bg: #EAF3E8;
+  --green-text: #2D5E2A;
+  --yellow-bg: #FDF6E3;
+  --yellow-text: #7A5200;
+  --yellow-border: #F0DFA0;
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'JetBrains Mono', 'Courier New', monospace;
+  --sans: 'Helvetica Neue', Arial, sans-serif;
+  --sidebar-w: 220px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── LAYOUT ─── */
+.layout { display: flex; min-height: 100vh; }
+
+/* ─── SIDEBAR ─── */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  z-index: 50;
+}
+
+.sidebar-brand {
+  padding: 28px 20px 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.sidebar-brand-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.nav-group-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 20px 20px 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 20px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: background 120ms, color 120ms, border-color 120ms;
+  line-height: 1.4;
+}
+
+.nav-link:hover { background: var(--bg); color: var(--text-primary); }
+
+.nav-link.active {
+  background: var(--bg);
+  color: var(--text-primary);
+  border-left-color: var(--text-primary);
+  font-weight: 500;
+}
+
+.nav-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── MAIN ─── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 56px 64px 100px;
+  min-width: 0;
+}
+
+.main-inner { max-width: 760px; }
+
+/* ─── HERO ─── */
+.hero {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 56px;
+}
+
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--text-muted);
+}
+
+.hero-eyebrow span {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 22px;
+}
+
+.hero-meta { display: flex; flex-wrap: wrap; gap: 20px; }
+
+.hero-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.hero-meta-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+
+/* ─── SECTION ─── */
+.section { margin-bottom: 60px; }
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+
+.section-icon {
+  width: 34px; height: 34px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+/* ─── CARD ─── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+.card-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 6px; }
+
+.card-list li {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.card-list li::before {
+  content: '—';
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ─── BENTO ─── */
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+.bc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.bc.full { grid-column: 1 / -1; }
+
+.bc-eyebrow {
+  display: block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.bc-title { font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 7px; }
+
+.bc p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+.bc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+
+.bc-list li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.bc-list li::before {
+  content: '·';
+  color: var(--text-muted);
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1.1;
+}
+
+/* ─── PROBLEM / FEATURE BLOCKS ─── */
+.problem-block {
+  border: 1px solid var(--red-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.feature-block {
+  border: 1px solid var(--blue-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+.block-header {
+  padding: 9px 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.block-header.red  { background: var(--red-bg);  color: var(--red-text); }
+.block-header.blue { background: var(--blue-bg); color: var(--blue-text); }
+
+.block-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--surface);
+}
+
+.problem-block .block-row { border-top: 1px solid var(--red-border); }
+.feature-block .block-row { border-top: 1px solid var(--blue-border); }
+
+.block-row p { font-size: 13.5px; color: var(--text-primary); line-height: 1.6; flex: 1; }
+
+.block-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.block-num.red  { background: var(--red-bg);  color: var(--red-text); }
+.block-num.blue { background: var(--blue-bg); color: var(--blue-text); }
+
+/* ─── BADGES ─── */
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badge-red    { background: var(--red-bg);    color: var(--red-text); }
+.badge-blue   { background: var(--blue-bg);   color: var(--blue-text); }
+.badge-green  { background: var(--green-bg);  color: var(--green-text); }
+.badge-yellow { background: var(--yellow-bg); color: var(--yellow-text); }
+.badge-neutral { background: #EEECE8; color: var(--text-secondary); }
+
+/* ─── TABLE ─── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.role-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+.role-table th {
+  text-align: left;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  font-weight: 500;
+}
+
+.role-table td {
+  padding: 12px 16px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.role-table tr:last-child td { border-bottom: none; }
+.role-table td:first-child { font-weight: 600; color: var(--text-primary); width: 180px; }
+
+/* ─── STATUS ─── */
+.status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+.status-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.status-value { font-family: var(--mono); font-size: 28px; font-weight: 500; line-height: 1; margin-bottom: 6px; }
+.status-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; }
+
+/* ─── INFO BOX ─── */
+.info-box {
+  background: var(--yellow-bg);
+  border: 1px solid var(--yellow-border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-size: 13px;
+  color: var(--yellow-text);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.info-box strong { color: #5C3D00; }
+
+/* ─── HIERARCHY ─── */
+.hierarchy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.hier-label { background: #EEECE8; color: var(--text-secondary); font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 6px; }
+.hier-arrow { color: var(--text-muted); font-size: 18px; }
+
+/* ─── CODE ─── */
+code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  background: #EEECE8;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--text-primary);
+}
+
+/* ─── SCROLL TOP ─── */
+.scroll-top {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  width: 34px; height: 34px;
+  background: #1A1917;
+  border: none; border-radius: 6px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 200ms;
+  z-index: 200;
+}
+.scroll-top.show { opacity: 1; pointer-events: auto; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 800px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 32px 20px 80px; }
+  .bento { grid-template-columns: 1fr; }
+  .bc.full { grid-column: 1; }
+  .status-grid { grid-template-columns: 1fr 1fr; }
+  .hero h1 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand-label">Orange / CC Tool</span>
+      <span class="sidebar-brand-title">Briefing<br>de Projecto</span>
+    </div>
+    <span class="nav-group-label">Visão Geral</span>
+    <a href="#contexto" class="nav-link"><span class="nav-dot" style="background:#AEACA8"></span>Contexto Geral</a>
+    <a href="#perfis"   class="nav-link"><span class="nav-dot" style="background:#AEACA8"></span>Perfis e Utilizadores</a>
+    <span class="nav-group-label">Módulos</span>
+    <a href="#tickets"       class="nav-link"><span class="nav-dot" style="background:#1A5F8A"></span>Tickets</a>
+    <a href="#subscriptions" class="nav-link"><span class="nav-dot" style="background:#2D5E2A"></span>Subscriptions</a>
+    <a href="#messages"      class="nav-link"><span class="nav-dot" style="background:#2D5E2A"></span>Message History</a>
+    <a href="#events"        class="nav-link"><span class="nav-dot" style="background:#7A5200"></span>Events</a>
+    <a href="#blacklist"     class="nav-link"><span class="nav-dot" style="background:#8B2120"></span>Blacklist / Whitelist</a>
+    <a href="#refund"        class="nav-link"><span class="nav-dot" style="background:#8B2120"></span>Refund</a>
+    <a href="#cap"           class="nav-link"><span class="nav-dot" style="background:#1A5F8A"></span>CAP Limit</a>
+    <a href="#billing"       class="nav-link"><span class="nav-dot" style="background:#2D5E2A"></span>Billing History</a>
+    <span class="nav-group-label">Princípios</span>
+    <a href="#ux" class="nav-link"><span class="nav-dot" style="background:#AEACA8"></span>UX Global</a>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main">
+  <div class="main-inner">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow"><span>Outputs da reunião de alinhamento</span></div>
+      <h1>CC Tool<br>Briefing Completo</h1>
+      <div class="hero-meta">
+        <span class="hero-meta-item"><span class="hero-meta-dot"></span>Customer Care Portal</span>
+        <span class="hero-meta-item"><span class="hero-meta-dot"></span>Orange / Timwe-Tech</span>
+        <span class="hero-meta-item"><span class="hero-meta-dot"></span>Todos os inputs incluídos</span>
+      </div>
+    </div>
+
+    <!-- 01 -->
+    <section class="section" id="contexto">
+      <div class="section-header">
+        <div class="section-icon">01</div>
+        <div><span class="section-eyebrow">Visão Geral</span><h2 class="section-title">Contexto Geral</h2></div>
+      </div>
+      <div class="bento">
+        <div class="bc">
+          <span class="bc-eyebrow">Quem usa</span>
+          <div class="bc-title">Agentes da operadora</div>
+          <p>Plataforma usada no dia-a-dia para resolver problemas de clientes finais. O agente <strong>não tem perfil técnico</strong> — a interface tem de ser intuitiva e rápida.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Identificador principal</span>
+          <div class="bc-title">MSISDN = número de telefone</div>
+          <p>Campo de pesquisa central da plataforma para encontrar qualquer cliente.</p>
+          <div class="tag-row">
+            <span class="badge badge-neutral">Filtro de data: default 1 mês</span>
+            <span class="badge badge-neutral">Filtragem por país</span>
+          </div>
+        </div>
+        <div class="bc full">
+          <span class="bc-eyebrow">Personalização e universos</span>
+          <div class="bc-title">Customizado por cliente</div>
+          <p>A plataforma é personalizada para cada cliente, adicionando ou removendo funcionalidades. Dentro do mesmo cliente podem existir <strong>"universos" diferentes</strong> com configurações distintas. Existe também filtragem por país para utilizadores com acesso multi-país.</p>
+        </div>
+        <div class="bc full">
+          <span class="bc-eyebrow">Sincronização crítica</span>
+          <div class="bc-title">Espelho do estado real</div>
+          <p>Qualquer cancelamento ou mudança feita fora da plataforma tem de ser <strong>reflectida no CC Tool o mais rápido possível</strong>, porque ele funciona como espelho do estado real das subscrições e dados do cliente.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="section" id="perfis">
+      <div class="section-header">
+        <div class="section-icon">02</div>
+        <div><span class="section-eyebrow">Utilizadores</span><h2 class="section-title">Perfis e Permissões</h2></div>
+      </div>
+      <div class="table-wrap">
+        <table class="role-table">
+          <thead><tr><th>Perfil</th><th>Quem é</th><th>O que pode fazer</th></tr></thead>
+          <tbody>
+            <tr><td>Global Admin</td><td>Timwe ou cliente/operadora</td><td>Gestão completa de utilizadores. Define max cap limit no Admin Portal.</td></tr>
+            <tr><td>Operator Admin</td><td>Timwe ou cliente/operadora</td><td>Gestão de utilizadores, exceto outros Operator Admins.</td></tr>
+            <tr><td>Supervisor</td><td>Equipa interna do cliente</td><td>Aprova e nega tickets e fluxos de aprovação. Aprova refunds de maior valor.</td></tr>
+            <tr><td>Agent</td><td>Contacto directo com o consumidor</td><td>Resolve problemas diariamente. Pode solicitar refund mas não aprovar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="feature-block">
+        <div class="block-header blue">Comportamentos importantes</div>
+        <div class="block-row"><span class="block-num blue">User Types</span><p>Já estão pré-configurados. Só podem ser adicionados via Admin Portal — não directamente no CC Tool.</p></div>
+        <div class="block-row"><span class="block-num blue">Enable / Edit</span><p>Enable/Disable e Edit <strong>abrem o mesmo formulário</strong> — não é uma acção directa. O utilizador tem de abrir, alterar e submeter.</p></div>
+        <div class="block-row"><span class="block-num blue">Password</span><p>Detalhes de senha nunca aparecem no ecrã — são enviados sempre por email, tanto na criação como no reset.</p></div>
+        <div class="block-row"><span class="block-num blue">Delete</span><p>Delete é <strong>permanente e irreversível</strong>. Não é possível reactivar o utilizador depois de eliminado.</p></div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="section" id="tickets">
+      <div class="section-header">
+        <div class="section-icon">03</div>
+        <div><span class="section-eyebrow">Módulo</span><h2 class="section-title">Tickets</h2></div>
+      </div>
+      <div class="bento">
+        <div class="bc">
+          <span class="bc-eyebrow">Tipo 1</span>
+          <div class="bc-title">Customer Service</div>
+          <p>Vendido à parte — <strong>há clientes que não usam</strong> e realizam acções sem documentar. Quando uma situação não é finalizada, têm de recomeçar tudo do zero.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Tipo 2</span>
+          <div class="bc-title">Refund Ticket</div>
+          <p>Há clientes que não utilizam por não precisarem. Agent solicita → Supervisor aprova ou nega.</p>
+        </div>
+        <div class="bc full">
+          <span class="bc-eyebrow">Como funciona</span>
+          <div class="bc-title">Atribuição e documentação</div>
+          <ul class="bc-list">
+            <li>Tickets atribuídos a <strong>grupos</strong>, não a pessoas individuais (grupos de supervisores)</li>
+            <li>Supervisores aprovam ou negam</li>
+            <li>Possível <strong>anexar documentos</strong>: imagens, PDFs e outros ficheiros relevantes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="problem-block">
+        <div class="block-header red">Problemas identificados</div>
+        <div class="block-row"><span class="block-num red">P1</span><p>Notificações por email são enviadas para <strong>todos os agentes do grupo</strong>, não apenas para o responsável. Gera ruído e dificulta a gestão de responsabilidades.</p></div>
+        <div class="block-row"><span class="block-num red">P2</span><p>Quando o cliente não usa tickets e há uma situação não finalizada, <strong>têm de iniciar tudo do zero</strong> — sem continuidade ou histórico acessível.</p></div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="section" id="subscriptions">
+      <div class="section-header">
+        <div class="section-icon">04</div>
+        <div><span class="section-eyebrow">Módulo</span><h2 class="section-title">Subscriptions</h2></div>
+      </div>
+      <div class="hierarchy">
+        <span class="hier-label">Parceiro</span>
+        <span class="hier-arrow">→</span>
+        <span class="hier-label">Produto</span>
+        <span class="hier-arrow">→</span>
+        <span class="hier-label">Oferta</span>
+      </div>
+      <div class="card">
+        <div class="card-title">Histórico de subscrição</div>
+        <p>Guarda <strong>todas as acções</strong> realizadas. O histórico é completo e nunca apagado.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Modelo de cobrança parcial</div>
+        <p>Um cliente pode ter saldo insuficiente para o valor total. <strong>Exemplo:</strong> serviço custa 20€, cliente tem 10€ — paga 10€ e usa metade do tempo de serviço. No mês seguinte paga os restantes 10€. A plataforma já suporta este modelo.</p>
+      </div>
+      <div class="feature-block">
+        <div class="block-header blue">Unsubscribe — pontos importantes</div>
+        <div class="block-row"><span class="block-num blue">Regra</span><p><strong>Definitivo e irreversível.</strong> O agente deve ter consciência disso antes de executar.</p></div>
+        <div class="block-row"><span class="block-num blue">Novo</span><p>Adicionar opção de <strong>unsubscribe com refund</strong>. Mostrar o total amount — se for valor pequeno o agente aprova directamente; se for maior vai para o supervisor. Pode sempre cancelar, mesmo que não haja refund disponível.</p></div>
+        <div class="block-row"><span class="block-num blue">Tipos</span><p>Distinguir entre: <code>Bulk</code> · <code>Single</code> · <code>Unsubscribe Refund</code>. Fluxo de refund parcial ainda em análise mas pode ser considerado no design.</p></div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="section" id="messages">
+      <div class="section-header">
+        <div class="section-icon">05</div>
+        <div><span class="section-eyebrow">Módulo</span><h2 class="section-title">Message History</h2></div>
+      </div>
+      <div class="bento">
+        <div class="bc">
+          <span class="bc-eyebrow">O que é</span>
+          <div class="bc-title">Histórico de comunicações</div>
+          <p>Registo de todas as mensagens enviadas ao cliente. Podem ser reenviadas. Trazer o <strong>identificador do agente</strong> que enviou para o histórico.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Requisito técnico</span>
+          <div class="bc-title">Mensagens longas</div>
+          <p>Tem de suportar mensagens extensas (tipo email). A interface actual não acomoda bem este tipo de conteúdo.</p>
+        </div>
+      </div>
+      <div class="problem-block">
+        <div class="block-header red">Problemas identificados</div>
+        <div class="block-row"><span class="block-num red">P1</span><p>O CTA para ver a mensagem completa está <strong>mal sinalizado</strong> — precisa de ser mais claro e acessível. As utilizadoras não gostam de como está hoje.</p></div>
+        <div class="block-row"><span class="block-num red">P2</span><p>O <strong>ícone de acções</strong> (três pontinhos) não agrada — considerar alternativa mais clara e consistente com o restante da plataforma.</p></div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="section" id="events">
+      <div class="section-header">
+        <div class="section-icon">06</div>
+        <div><span class="section-eyebrow">Módulo</span><h2 class="section-title">Events</h2></div>
+      </div>
+      <div class="info-box">
+        <strong>Contexto:</strong> Este módulo foi construído para devs, mas é usado por agentes que não são técnicos. O design deve simplificar a leitura sem perder informação relevante.
+      </div>
+      <div class="card">
+        <div class="card-title">Colunas prioritárias para o agente</div>
+        <div class="tag-row">
+          <span class="badge badge-blue">Partner</span>
+          <span class="badge badge-blue">Product</span>
+          <span class="badge badge-blue">Type</span>
+          <span class="badge badge-blue">Offer</span>
+          <span class="badge badge-blue">Shortcode</span>
+          <span class="badge badge-blue">Status</span>
+          <span class="badge badge-blue">Request Date</span>
+          <span class="badge badge-yellow">Nº Contratação — super importante</span>
+        </div>
+        <p style="margin-top:12px;font-size:13px;color:var(--text-secondary);">Colunas mais técnicas, menor prioridade: <code>IT</code> · <code>Level</code></p>
+      </div>
+      <div class="status-grid">
+        <div class="status-card">
+          <div class="status-value" style="color:var(--red-text)">0</div>
+          <div class="status-desc">Erro — mostrar descrição legível e sugerir solução, não apenas o código técnico</div>
+        </div>
+        <div class="status-card">
+          <div class="status-value" style="color:var(--green-text)">200</div>
+          <div class="status-desc">Sucesso — as utilizadoras querem ver o <strong>motivo</strong> também, não apenas o status</div>
+        </div>
+      </div>
+      <div class="problem-block">
+        <div class="block-header red">Problemas identificados</div>
+        <div class="block-row"><span class="block-num red">P1</span><p>Não há botão de três pontinhos como nas outras tabs — <strong>inconsistência de padrão</strong>.</p></div>
+        <div class="block-row"><span class="block-num red">P2</span><p>Erros mostram código técnico — <strong>nada intuitivo</strong> para o agente. Deve mostrar descrição legível com sugestão de solução.</p></div>
+        <div class="block-row"><span class="block-num red">P3</span><p>Em casos de sucesso, o motivo não aparece — as utilizadoras querem que <strong>o motivo seja visível também no sucesso</strong>.</p></div>
+        <div class="block-row"><span class="block-num red">P4</span><p>Filtragem inconsistente: algumas colunas têm dropdown, outras não. Deve ser <strong>uniforme em todas as colunas</strong>.</p></div>
+        <div class="block-row"><span class="block-num red">P5</span><p>Faltam <strong>tooltips</strong> para explicar o que cada coluna significa — essencial para perfis não técnicos.</p></div>
+        <div class="block-row"><span class="block-num red">P6</span><p>Opção de <strong>neutralizar filtros</strong> deve estar sempre visível. "Reset filter" está no topo — mover para a barra de filtros.</p></div>
+        <div class="block-row"><span class="block-num red">P7</span><p>Ordenação deve estar disponível e consistente em <strong>todas as colunas</strong>.</p></div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="section" id="blacklist">
+      <div class="section-header">
+        <div class="section-icon">07</div>
+        <div><span class="section-eyebrow">Módulo</span><h2 class="section-title">Blacklist / Whitelist</h2></div>
+      </div>
+      <div class="bento">
+        <div class="bc"><span class="bc-eyebrow">Blacklist Global</span><p>Cancela todas as subscrições do MSISDN e bloqueia qualquer nova compra ou subscrição.</p></div>
+        <div class="bc"><span class="bc-eyebrow">Blacklist Partner</span><p>Bloqueia por parceiro específico, via <code>Shortcode</code> (ex: 8070) ou <code>Sendername</code> (ex: CTT).</p></div>
+        <div class="bc"><span class="bc-eyebrow">Blacklist Shortcode</span><p>Cancela subscrições desse shortcode específico. Novas compras nesse shortcode ficam bloqueadas.</p></div>
+        <div class="bc"><span class="bc-eyebrow">Blacklist Sendername</span><p>Bloqueia SMS bulk desse sender. Subscrições e one-shot continuam disponíveis.</p></div>
+      </div>
+      <div class="info-box">
+        <strong>Regra obrigatória:</strong> Para colocar em blacklist é sempre necessário fornecer uma <strong>justificativa</strong>. O mesmo aplica-se para remover da blacklist.
+      </div>
+      <div class="problem-block">
+        <div class="block-header red">Problemas identificados</div>
+        <div class="block-row"><span class="block-num red">P1</span><p>O modal é o <strong>mesmo para blacklist e whitelist</strong> — pode causar erros graves. Devem ser separados com contexto visual distinto.</p></div>
+        <div class="block-row"><span class="block-num red">P2</span><p>As tabs de black e white devem ser <strong>visualmente distinguíveis</strong> — actualmente confundem-se.</p></div>
+        <div class="block-row"><span class="block-num red">P3</span><p>O triângulo de validação nos campos de razão deve ser <strong>removido</strong> — substituir por mensagens de erro e sucesso claras.</p></div>
+        <div class="block-row"><span class="block-num red">P4</span><p>Adicionar <strong>feedback visual claro</strong> (erro e sucesso) para todas as acções. O agente tem de actuar rápido e não pode ficar em dúvida.</p></div>
+        <div class="block-row"><span class="block-num red">P5</span><p>A área está <strong>confusa de forma geral</strong> — a usabilidade precisa de revisão mais profunda.</p></div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="section" id="refund">
+      <div class="section-header">
+        <div class="section-icon">08</div>
+        <div><span class="section-eyebrow">Módulo</span><h2 class="section-title">Refund</h2></div>
+      </div>
+      <div class="bento">
+        <div class="bc">
+          <span class="bc-eyebrow">Quem aprova</span>
+          <div class="bc-title">Agent vs Supervisor</div>
+          <p>Agent solicita. Se o valor for pequeno, o agente aprova directamente. Se for maior, vai para o supervisor. Threshold a definir.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Restrições</span>
+          <div class="bc-title">Sem duplicados</div>
+          <p>A plataforma não permite refund duplicado para a mesma transacção. Reembolso sempre pelo mesmo método de pagamento original.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Estados das transacções</div>
+        <div class="tag-row">
+          <span class="badge badge-green">Refund Available</span>
+          <span class="badge badge-yellow">Refund Processing</span>
+          <span class="badge badge-neutral">Already Processed</span>
+          <span class="badge badge-red">Refund Expired</span>
+        </div>
+      </div>
+      <div class="problem-block">
+        <div class="block-header red">Problemas identificados</div>
+        <div class="block-row"><span class="block-num red">P1</span><p>Só é possível saber que uma transacção não pode ter refund <strong>depois de clicar em ver detalhe</strong>. Deve haver indicação visual directa na tabela.</p></div>
+        <div class="block-row"><span class="block-num red">P2</span><p>Melhorar os nomes do <strong>"Generate Bulk Files"</strong> — actualmente pouco claros para o agente.</p></div>
+        <div class="block-row"><span class="block-num red">P3</span><p>Filtragem por coluna foi identificada como <strong>útil pelas utilizadoras</strong> — implementar/manter.</p></div>
+      </div>
+      <div class="feature-block">
+        <div class="block-header blue">Novas features a considerar</div>
+        <div class="block-row"><span class="block-num blue">Novo</span><p>Adicionar opção de <strong>unsubscribe com refund</strong> e trazer a transacção de refund associada para esse fluxo.</p></div>
+        <div class="block-row"><span class="block-num blue">Novo</span><p>Mostrar o <strong>total amount</strong> directamente na tabela — valor pequeno o agente aprova, valor maior vai para o supervisor.</p></div>
+        <div class="block-row"><span class="block-num blue">A avaliar</span><p>Fluxo de <strong>refund parcial</strong> — não é certeza que vão implementar, mas pode ser considerado no design desde já.</p></div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="section" id="cap">
+      <div class="section-header">
+        <div class="section-icon">09</div>
+        <div><span class="section-eyebrow">Funcionalidade Nova</span><h2 class="section-title">CAP Limit</h2></div>
+      </div>
+      <div class="info-box">
+        <strong>Contexto:</strong> Funcionalidade nova a ser criada no CC Tool. O CAP Limit é o <strong>limite de compra</strong> definido por parceiro, por exigência do órgão regulador. Vai ser uma nova tab no dashboard.
+      </div>
+      <div class="bento">
+        <div class="bc">
+          <span class="bc-eyebrow">Account Number</span>
+          <p>Pode ter vários números dentro de uma mesma account. O ecrã inicial deve ser adaptado para acomodar esta estrutura.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Pesquisa / Dropdown</span>
+          <p>Dropdown com opção de escolher números diferentes. Também deve aceitar escrita e filtrar em tempo real os resultados correspondentes.</p>
+        </div>
+        <div class="bc full">
+          <span class="bc-eyebrow">Campos bloqueados no update</span>
+          <ul class="bc-list">
+            <li>MSISDN — bloqueado na edição</li>
+            <li>Max CAP Limit — definido no Admin Portal, não editável no CC Tool</li>
+            <li>Current CAP — fixo, apenas leitura</li>
+          </ul>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">CAP Updated By</span>
+          <p>Registar quem fez a última actualização: <code>CAP Limit</code> ou <code>CC Tool Agent</code>.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Skip Limit</span>
+          <p>Apenas visível para clientes com <strong>categoria = família real dubai</strong>.</p>
+        </div>
+        <div class="bc full">
+          <span class="bc-eyebrow">Navegação e layout</span>
+          <ul class="bc-list">
+            <li>Adicionar expand/collapse no menu fixo</li>
+            <li>Start Date e End Date passam para a barra de filtros (não no topo separado)</li>
+            <li>Reset filter deve mover para a barra de filtros</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">CAP Limit History</div>
+        <ul class="card-list">
+          <li>A tabela actualmente só mostra uma linha (última actualização) — deve mostrar o <strong>histórico completo</strong></li>
+          <li>Ter link directo para o CAP Ticket associado</li>
+          <li>Avaliar se faz sentido ter opção de fazer update do CAP Limit dentro do histórico, como já existe no histórico de refund</li>
+        </ul>
+      </div>
+      <div class="problem-block">
+        <div class="block-header red">Problemas identificados</div>
+        <div class="block-row"><span class="block-num red">P1</span><p>Quando um update do CAP Limit é feito, <strong>todos os agentes recebem o email</strong> de aprovação, não apenas o responsável. Mesma situação que nos tickets.</p></div>
+        <div class="block-row"><span class="block-num red">P2</span><p>Erros devem ser <strong>bem descritivos</strong> — mostrar sempre o que correu mal e sugerir uma solução.</p></div>
+        <div class="block-row"><span class="block-num red">P3</span><p>Nas mensagens de confirmação e erro, <strong>facilitar o acesso ao ticket</strong> — link directo na própria mensagem.</p></div>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="section" id="billing">
+      <div class="section-header">
+        <div class="section-icon">10</div>
+        <div><span class="section-eyebrow">Módulo</span><h2 class="section-title">Billing History</h2></div>
+      </div>
+      <div class="feature-block">
+        <div class="block-header blue">Novos campos e filtros a adicionar</div>
+        <div class="block-row"><span class="block-num blue">Campos</span><p><code>Provider Name</code> · <code>Provider ID</code> · <code>Product ID</code> · <code>PRT Type</code> · <code>Asset Description</code></p></div>
+        <div class="block-row"><span class="block-num blue">Filtros</span><p>Novos filtros a adicionar: Data · Método de pagamento · Status</p></div>
+        <div class="block-row"><span class="block-num blue">Hierarquia</span><p>Mostrar sempre os 3 níveis: <strong>Parceiro → Produto → Oferta</strong></p></div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="section" id="ux">
+      <div class="section-header">
+        <div class="section-icon">11</div>
+        <div><span class="section-eyebrow">Princípios</span><h2 class="section-title">Diretrizes UX Globais</h2></div>
+      </div>
+      <div class="bento">
+        <div class="bc full">
+          <span class="bc-eyebrow">Perfil do utilizador</span>
+          <div class="bc-title">Agente não técnico, sob pressão de tempo</div>
+          <p>Tudo tem de ser <strong>intuitivo e rápido</strong>. O agente precisa de executar acções no menor tempo possível enquanto fala com o cliente. Cada clique extra ou ambiguidade tem um custo real.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Feedback</span>
+          <div class="bc-title">Erro e sucesso para tudo</div>
+          <p>Feedback visual claro para <strong>todas as acções</strong>, sem excepção. O agente tem de saber imediatamente se algo correu bem ou mal.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Tabelas</span>
+          <div class="bc-title">Filtros e ordenação uniformes</div>
+          <p>Dropdowns de filtragem em <strong>todas</strong> as colunas. Ordenação consistente. Neutralizar filtros sempre acessível na barra de filtros.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Tooltips</span>
+          <div class="bc-title">Contexto para cada campo</div>
+          <p>Nas tabelas mais complexas (ex: Events), tooltips para explicar o que cada coluna significa. Essencial para perfis não técnicos.</p>
+        </div>
+        <div class="bc">
+          <span class="bc-eyebrow">Mensagens de erro</span>
+          <div class="bc-title">Descritivas com solução</div>
+          <p>O erro deve dizer o que correu mal <em>e</em> sugerir o que fazer a seguir. Especialmente relevante ao trabalhar com operadores.</p>
+        </div>
+        <div class="bc full">
+          <span class="bc-eyebrow">Emails — problema transversal</span>
+          <div class="bc-title">Notificações não segmentadas</div>
+          <p>Actualmente <strong>todos os agentes recebem todos os emails</strong>, independentemente de serem responsáveis. Este problema existe nos Customer Service Tickets, CAP Limit updates, e provavelmente outros fluxos. As notificações devem ser segmentadas apenas para o responsável.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </main>
+</div>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">
+  <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+    <path d="M6.5 10.5V2.5M6.5 2.5L2.5 6.5M6.5 2.5L10.5 6.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<script>
+  const btn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => btn.classList.toggle('show', window.scrollY > 400), { passive: true });
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting)
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
